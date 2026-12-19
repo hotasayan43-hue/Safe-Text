@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080d19">
+    <meta name="description" content="SafeText - Suspicious Message and URL Risk Analysis Platform">
+
+    <title>SafeText | Security Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <h2>SafeText</h2>
+                    <span>SECURITY ANALYZER</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="#dashboard" class="nav-item active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#analyzer" class="nav-item">
+                    <span>⌕</span> Analyzer
+                </a>
+
+                <a href="#history" class="nav-item">
+                    <span>◷</span> History
+                </a>
+
+                <a href="#about" class="nav-item">
+                    <span>ⓘ</span> About
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="engine-status">
+                    <span class="status-dot"></span>
+                    Local Engine
+                    <small>Active</small>
+                </div>
+                <p>SafeText Version 7.0</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <button class="menu-button" id="menuButton">
+                    ☰
+                </button>
+
+                <div>
+                    <h2>Security Dashboard</h2>
+                    <p>Analyze suspicious messages and URLs</p>
+                </div>
+
+                <button class="theme-button" id="themeButton">
+                    ☀
+                </button>
+
+            </header>
+
+
+            <!-- DASHBOARD -->
+
+            <section id="dashboard" class="dashboard-section">
+
+                <div class="welcome-section">
+                    <div>
+                        <span class="eyebrow">CYBER SECURITY TOOL</span>
+                        <h1>Welcome to SafeText</h1>
+                        <p>
+                            Detect suspicious messages, phishing patterns
+                            and potentially risky links.
+                        </p>
+                    </div>
+
+                    <div class="shield">
+                        🛡️
+                    </div>
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>Total Analyses</span>
+                        <h2 id="totalAnalyses">0</h2>
+                        <small>Saved in this browser</small>
+                    </div>
+
+                    <div class="stat-card high-stat">
+                        <span>High Risk</span>
+                        <h2 id="highCount">0</h2>
+                        <small>High-risk indicators</small>
+                    </div>
+
+                    <div class="stat-card medium-stat">
+                        <span>Medium Risk</span>
+                        <h2 id="mediumCount">0</h2>
+                        <small>Suspicious indicators</small>
+                    </div>
+
+                    <div class="stat-card low-stat">
+                        <span>Low Indicated Risk</span>
+                        <h2 id="lowCount">0</h2>
+                        <small>Few known indicators</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYZER -->
+
+            <section id="analyzer" class="analyzer-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">MESSAGE SCANNER</span>
+                        <h2>Analyze Message</h2>
+                        <p>Paste a message or URL below.</p>
+                    </div>
+                </div>
+
+
+                <div class="analyzer-card">
+
+                    <div class="input-heading">
+                        <label for="messageInput">
+                            Message Content
+                        </label>
+
+                        <span id="charCount">0</span>
+                    </div>
+
+
+                    <div class="type-tabs">
+
+                        <button class="type-tab active" data-type="auto">
+                            Auto Detect
+                        </button>
+
+                        <button class="type-tab" data-type="email">
+                            Email
+                        </button>
+
+                        <button class="type-tab" data-type="sms">
+                            SMS
+                        </button>
+
+                        <button class="type-tab" data-type="url">
+                            URL
+                        </button>
+
+                    </div>
+
+
+                    <textarea
+                        id="messageInput"
+                        maxlength="10000"
+                        placeholder="Paste your suspicious message or URL here..."
+                    ></textarea>
+
+
+                    <div class="input-footer">
+
+                        <span>Maximum 10,000 characters</span>
+
+                        <button id="clearBtn" class="secondary-button">
+                            Clear
+                        </button>
+
+                    </div>
+
+
+                    <div class="analyze-actions">
+
+                        <button id="analyzeBtn" class="primary-button">
+                            <span>⌕</span>
+                            Analyse Message
+                        </button>
+
+                        <button id="resetBtn" class="secondary-button">
+                            Reset
+                        </button>
+
+                    </div>
+
+
+                    <div id="loadingIndicator" class="loading hidden">
+                        <div class="loader"></div>
+                        <p>Analyzing your message...</p>
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT -->
+
+                <div id="result" class="result-card hidden">
+
+                    <div class="result-heading">
+                        <div>
+                            <span class="eyebrow">ANALYSIS RESULT</span>
+                            <h2>Security Assessment</h2>
+                        </div>
+
+                        <span id="riskBadge" class="risk-badge">
+                            LOW RISK
+                        </span>
+                    </div>
+
+
+                    <div class="risk-overview">
+
+                        <div class="risk-icon" id="resultIcon">
+                            🛡️
+                        </div>
+
+                        <div class="risk-information">
+
+                            <h2 id="riskTitle">
+                                LOW INDICATED RISK
+                            </h2>
+
+                            <p id="riskDescription">
+                                Analysis completed.
+                            </p>
+
+                        </div>
+
+                        <div class="score-display">
+                            <strong id="riskScore">0/100</strong>
+                            <span>Risk Score</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-track">
+                        <div
+                            id="scoreBar"
+                            class="score-fill"
+                            style="width: 0%"
+                        ></div>
+                    </div>
+
+
+                    <div class="result-details">
+
+                        <div class="detail-panel">
+                            <h3>⚠ Detected Indicators</h3>
+                            <ul id="riskReasons">
+                                <li>No analysis yet.</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-panel">
+                            <h3>✓ Safety Recommendations</h3>
+                            <div id="riskAdvice">
+                                <p>Recommendations will appear here.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-actions">
+
+                        <button id="copyReportBtn" class="primary-button">
+                            Copy Security Report
+                        </button>
+
+                        <button id="downloadReportBtn" class="secondary-button">
+                            Download Report
+                        </button>
+
+                    </div>
+
+                    <p class="disclaimer">
+                        Disclaimer: SafeText uses local rule-based detection.
+                        Risk scores are indicators, not probabilities.
+                        A LOW result does not guarantee safety.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY -->
+
+            <section id="history" class="history-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">PREVIOUS SCANS</span>
+                        <h2>Analysis History</h2>
+                        <p>Review your previously analyzed messages.</p>
+                    </div>
+
+                    <button id="clearHistoryBtn" class="secondary-button">
+                        Clear History
+                    </button>
+                </div>
+
+
+                <div class="history-toolbar">
+
+                    <input
+                        type="search"
+                        id="historySearch"
+                        placeholder="Search analysis history..."
+                    >
+
+                    <select id="historyFilter">
+                        <option value="ALL">All Results</option>
+                        <option value="HIGH">High Risk</option>
+                        <option value="MEDIUM">Medium Risk</option>
+                        <option value="LOW">Low Risk</option>
+                    </select>
+
+                </div>
+
+
+                <div class="history-table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Risk Level</th>
+                                <th>Score</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyBody">
+
+                            <tr>
+                                <td colspan="4" class="empty-history">
+                                    No analysis history yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ABOUT -->
+
+            <section id="about" class="about-section">
+
+                <span class="eyebrow">ABOUT THE PROJECT</span>
+
+                <h2>About SafeText</h2>
+
+                <p>
+                    SafeText is a security analysis project designed
+                    to identify suspicious language, phishing indicators
+                    and potentially risky URLs.
+                </p>
+
+                <div class="about-footer">
+                    <span>Version 7.0</span>
+                    <span>Local Detection Engine</span>
+                    <span>Educational Project</span>
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer>
+                <p>© 2026 SafeText. Security Awareness Project.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- HISTORY DETAIL MODAL -->
+
+    <div id="historyModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="modal-close">
+                ×
+            </button>
+
+            <h2>Analysis Details</h2>
+
+            <div id="modalDetails"></div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
